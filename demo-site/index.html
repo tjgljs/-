@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星辰科技 - 数字化解决方案</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* 服务 */
+        .services {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .section-subtitle {
+            color: #777;
+            font-size: 18px;
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            padding: 40px 30px;
+            border-radius: 20px;
+            background: #f8f9ff;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* 数据 */
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 50px;
+            text-align: center;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item h2 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        /* 案例 */
+        .cases {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .case-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .case-img {
+            height: 200px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .case-card:nth-child(2) .case-img {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .case-card:nth-child(3) .case-img {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+
+        .case-info {
+            padding: 25px;
+            text-align: left;
+        }
+
+        .case-info h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .case-info p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* 联系 */
+        .contact {
+            padding: 100px 50px;
+            text-align: center;
+            background: #f8f9ff;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 页脚 */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 40px 50px;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .cases-grid { grid-template-columns: 1fr; }
+            nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">星辰科技</div>
+        <ul class="nav-links">
+            <li><a href="#services">服务</a></li>
+            <li><a href="#cases">案例</a></li>
+            <li><a href="#contact">联系我们</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>用科技驱动未来</h1>
+            <p>我们提供专业的数字化解决方案，帮助企业实现智能化转型升级</p>
+            <a href="#contact" class="btn">免费咨询</a>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="section-title">我们的服务</h2>
+        <p class="section-subtitle">为您提供全方位的数字化解决方案</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>网站开发</h3>
+                <p>响应式企业官网、营销落地页、电商网站，设计精美，性能卓越</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>小程序开发</h3>
+                <p>微信小程序、支付宝小程序，覆盖商城、预约、会员等场景</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🤖</div>
+                <h3>AI 解决方案</h3>
+                <p>智能客服、数据分析、自动化流程，让AI为您的业务赋能</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h2>200+</h2>
+                <p>服务客户</p>
+            </div>
+            <div class="stat-item">
+                <h2>500+</h2>
+                <p>完成项目</p>
+            </div>
+            <div class="stat-item">
+                <h2>99%</h2>
+                <p>客户满意度</p>
+            </div>
+            <div class="stat-item">
+                <h2>7x24</h2>
+                <p>技术支持</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cases" id="cases">
+        <h2 class="section-title">精选案例</h2>
+        <p class="section-subtitle">部分合作客户项目展示</p>
+        <div class="cases-grid">
+            <div class="case-card">
+                <div class="case-img"></div>
+                <div class="case-info">
+                    <h3>某教育机构官网</h3>
+                    <p>响应式设计 / 课程展示 / 在线报名</p>
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-img"></div>
+                <div class="case-info">
+                    <h3>电商小程序</h3>
+                    <p>商品管理 / 在线支付 / 会员系统</p>
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-img"></div>
+                <div class="case-info">
+                    <h3>智能客服系统</h3>
+                    <p>AI问答 / 知识库 / 多渠道接入</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">联系我们</h2>
+        <p class="section-subtitle">告诉我们您的需求，获取免费方案</p>
+        <div class="contact-form">
+            <input type="text" placeholder="您的姓名">
+            <input type="email" placeholder="联系方式（手机/微信）">
+            <textarea placeholder="请描述您的需求..."></textarea>
+            <button class="submit-btn">提交需求</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 星辰科技 All Rights Reserved</p>
+    </footer>
+</body>
+</html>
